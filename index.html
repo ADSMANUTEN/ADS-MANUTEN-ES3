@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ADS Manutenções | Marido de Aluguel</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(135deg,#081f4d,#1b6cff);
+color:white;
+text-align:center;
+}
+
+header{
+padding:50px 20px;
+font-size:40px;
+font-weight:bold;
+text-shadow:0 0 15px black;
+}
+
+.sub{
+font-size:20px;
+margin-bottom:30px;
+opacity:0.9;
+}
+
+.orcamento a{
+display:inline-block;
+background:linear-gradient(145deg,#1b6cff,#0a2a66);
+padding:20px 45px;
+font-size:22px;
+font-weight:bold;
+border-radius:15px;
+color:white;
+text-decoration:none;
+box-shadow:0 10px 30px rgba(0,0,0,0.4);
+animation:pulse 2s infinite;
+transition:0.3s;
+}
+
+.orcamento a:hover{
+transform:scale(1.08);
+}
+
+.container{
+background:white;
+color:black;
+max-width:900px;
+margin:40px auto;
+padding:40px;
+border-radius:20px;
+box-shadow:0 15px 40px rgba(0,0,0,0.4);
+}
+
+h2{
+color:#1b6cff;
+}
+
+.servicos{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:20px;
+margin-top:30px;
+}
+
+.card{
+background:linear-gradient(145deg,#e6ecff,#ffffff);
+padding:30px;
+border-radius:15px;
+box-shadow:5px 5px 20px rgba(0,0,0,0.2);
+font-size:18px;
+font-weight:bold;
+transition:0.3s;
+}
+
+.card:hover{
+transform:scale(1.05);
+}
+
+.agendar{
+margin-top:40px;
+}
+
+select{
+padding:15px;
+width:80%;
+max-width:400px;
+border-radius:10px;
+border:none;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+font-size:16px;
+}
+
+button{
+margin-top:20px;
+padding:15px 35px;
+font-size:18px;
+border:none;
+border-radius:12px;
+background:#1b6cff;
+color:white;
+cursor:pointer;
+box-shadow:0 5px 15px rgba(0,0,0,0.3);
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+background:#0f4be0;
+}
+
+.pix{
+margin-top:40px;
+background:#f2f6ff;
+padding:25px;
+border-radius:15px;
+box-shadow:0 5px 20px rgba(0,0,0,0.2);
+}
+
+.pixcode{
+font-size:22px;
+font-weight:bold;
+color:#1b6cff;
+}
+
+.pagamento{
+margin-top:20px;
+font-size:16px;
+}
+
+footer{
+margin-top:40px;
+padding:20px;
+opacity:0.8;
+}
+
+.whatsapp{
+position:fixed;
+bottom:25px;
+right:25px;
+background:#25D366;
+width:65px;
+height:65px;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:30px;
+color:white;
+text-decoration:none;
+box-shadow:0 0 20px rgba(0,0,0,0.4);
+animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+0%{transform:scale(1)}
+50%{transform:scale(1.1)}
+100%{transform:scale(1)}
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+ADS Manutenções
+</header>
+
+<div class="sub">
+Marido de Aluguel • Serviços Profissionais
+</div>
+
+<div class="orcamento">
+<a href="https://wa.me/5512996838658?text=Olá%20gostaria%20de%20um%20orçamento" target="_blank">
+PEDIR ORÇAMENTO
+</a>
+</div>
+
+<div class="container">
+
+<h2>Nossos Serviços</h2>
+
+<div class="servicos">
+
+<div class="card">⚡ Reparos Elétricos</div>
+
+<div class="card">🚰 Instalações Hidráulicas</div>
+
+<div class="card">🎨 Pintura</div>
+
+</div>
+
+<div class="agendar">
+
+<h2>Agendar Serviço</h2>
+
+<select id="servico">
+<option value="">Escolha o serviço</option>
+<option>Reparos Elétricos</option>
+<option>Instalações Hidráulicas</option>
+<option>Pintura</option>
+</select>
+
+<br>
+
+<button onclick="agendar()">Agendar pelo WhatsApp</button>
+
+</div>
+
+<div class="pix">
+
+<h2>Pagamento</h2>
+
+<p>Chave PIX</p>
+
+<div class="pixcode">
+12996838658
+</div>
+
+<p>Nome: <b>Adilson</b></p>
+
+<div class="pagamento">
+💳 Também aceitamos cartões <br>
+⚠️ A taxa do cartão fica por conta do cliente
+</div>
+
+</div>
+
+</div>
+
+<footer>
+© 2026 ADS Manutenções
+</footer>
+
+<a class="whatsapp" href="https://wa.me/5512996838658" target="_blank">
+💬
+</a>
+
+<script>
+
+function agendar(){
+
+var servico = document.getElementById("servico").value;
+
+if(servico == ""){
+alert("Escolha um serviço");
+return;
+}
+
+var msg = "Olá, gostaria de agendar um serviço de: " + servico;
+
+var url = "https://wa.me/5512996838658?text=" + encodeURIComponent(msg);
+
+window.open(url);
+
+}
+
+</script>
+
+</body>
+</html>
